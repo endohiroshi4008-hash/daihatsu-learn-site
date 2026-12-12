@@ -1,0 +1,353 @@
+{
+ "schema": "dlearn-circuit/1.0",
+ "revision": 1,
+ "status": "draft",
+ "isEducational": true,
+ "notice": "教育用の仮想回路です。実車の回路・配線・規定値ではありません。部品の値は計算しやすい仮の値です。",
+ "view": {
+  "w": 380,
+  "h": 300
+ },
+ "id": "SIM-S0007",
+ "title": "センサ回路（5V電源・プルアップ）",
+ "category": "sensor",
+ "level": 3,
+ "description": "ECU内部の5V電源からプルアップ抵抗を通してセンサ（温度で抵抗が変わる素子）に電流を流し、信号線の電圧でセンサの状態を判断する回路。ECU・センサの特性・判定範囲はすべて仮想の値。",
+ "goals": [
+  "センサの抵抗が変わると信号電圧が変わる（分圧）ことを確かめる",
+  "信号線の断線・アース短絡・電源短絡で信号電圧がどう変わるか説明できる",
+  "センサアース（E2）側の断線でも信号電圧が上がることを確かめる"
+ ],
+ "powerNode": "B",
+ "faultDefaults": {
+  "highR": 3000,
+  "contactPoor": 3000
+ },
+ "boxes": [
+  {
+   "x": 105,
+   "y": 86,
+   "w": 165,
+   "h": 172,
+   "label": "ECU（仮想）"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "A",
+   "x": 40,
+   "y": 50,
+   "label": "A"
+  },
+  {
+   "id": "B",
+   "x": 125,
+   "y": 50,
+   "label": "B"
+  },
+  {
+   "id": "C",
+   "x": 125,
+   "y": 100,
+   "label": "C",
+   "lx": 6,
+   "ly": -6
+  },
+  {
+   "id": "V5",
+   "x": 190,
+   "y": 130,
+   "label": "V5",
+   "lx": -6,
+   "ly": -8
+  },
+  {
+   "id": "S",
+   "x": 260,
+   "y": 130,
+   "label": "S",
+   "lx": -6,
+   "ly": -8
+  },
+  {
+   "id": "T",
+   "x": 330,
+   "y": 130,
+   "label": "T",
+   "lx": 6,
+   "ly": -8
+  },
+  {
+   "id": "U",
+   "x": 330,
+   "y": 230,
+   "label": "U",
+   "lx": -6,
+   "ly": 16
+  },
+  {
+   "id": "E2",
+   "x": 260,
+   "y": 230,
+   "label": "E2",
+   "lx": 6,
+   "ly": -6
+  },
+  {
+   "id": "E1",
+   "x": 190,
+   "y": 230,
+   "label": "E1",
+   "lx": 6,
+   "ly": -6
+  },
+  {
+   "id": "E0",
+   "x": 125,
+   "y": 230,
+   "label": "E0",
+   "lx": -6,
+   "ly": -6
+  },
+  {
+   "id": "N",
+   "x": 40,
+   "y": 250,
+   "label": "N",
+   "lx": 8,
+   "ly": 4
+  }
+ ],
+ "elements": [
+  {
+   "id": "BAT",
+   "type": "battery",
+   "a": "A",
+   "b": "N",
+   "label": "バッテリー 12V（仮想）",
+   "V": 12,
+   "r": 0.02
+  },
+  {
+   "id": "G0",
+   "type": "ground",
+   "a": "N",
+   "b": "GND",
+   "label": "バッテリーアース",
+   "gx": 40,
+   "gy": 285
+  },
+  {
+   "id": "F1",
+   "type": "fuse",
+   "a": "A",
+   "b": "B",
+   "label": "ヒューズ 7.5A（ECU）",
+   "rating": 7.5
+  },
+  {
+   "id": "W1",
+   "type": "wire",
+   "a": "B",
+   "b": "C",
+   "label": "電源線 B–C"
+  },
+  {
+   "id": "RL",
+   "type": "resistor",
+   "a": "C",
+   "b": "E0",
+   "label": "ECU内部回路（仮想負荷）",
+   "R": 60,
+   "internal": true
+  },
+  {
+   "id": "REG",
+   "type": "regulator",
+   "a": "V5",
+   "b": "E1",
+   "label": "5V定電圧電源（仮想）",
+   "V": 5,
+   "r": 0.01,
+   "supply": "C",
+   "minSupply": 8,
+   "internal": true
+  },
+  {
+   "id": "RPU",
+   "type": "resistor",
+   "a": "V5",
+   "b": "S",
+   "label": "プルアップ抵抗 2kΩ",
+   "R": 2000,
+   "internal": true
+  },
+  {
+   "id": "WS",
+   "type": "wire",
+   "a": "S",
+   "b": "T",
+   "label": "信号線 S–T"
+  },
+  {
+   "id": "TH1",
+   "type": "sensor",
+   "a": "T",
+   "b": "U",
+   "label": "温度センサ（仮想）",
+   "R": 2000,
+   "default": 2000,
+   "values": [
+    {
+     "label": "低温（仮想）",
+     "R": 8000
+    },
+    {
+     "label": "中温（仮想）",
+     "R": 2000
+    },
+    {
+     "label": "高温（仮想）",
+     "R": 500
+    }
+   ]
+  },
+  {
+   "id": "WE",
+   "type": "wire",
+   "a": "U",
+   "b": "E2",
+   "label": "センサアース線 U–E2"
+  },
+  {
+   "id": "WI1",
+   "type": "wire",
+   "a": "E2",
+   "b": "E1",
+   "label": "内部配線",
+   "internal": true
+  },
+  {
+   "id": "WI2",
+   "type": "wire",
+   "a": "E1",
+   "b": "E0",
+   "label": "内部配線",
+   "internal": true
+  },
+  {
+   "id": "G2",
+   "type": "ground",
+   "a": "E0",
+   "b": "GND",
+   "label": "ECUアース",
+   "gx": 125,
+   "gy": 275
+  }
+ ],
+ "monitors": [
+  {
+   "id": "MON1",
+   "label": "ECUが読む信号電圧（S–E1間）",
+   "node": "S",
+   "ref": "E1",
+   "range": [
+    0.3,
+    4.7
+   ],
+   "requires": "REG",
+   "bands": [
+    {
+     "upTo": 1.75,
+     "label": "高温相当（仮想）"
+    },
+    {
+     "upTo": 3.25,
+     "label": "中温相当（仮想）"
+    },
+    {
+     "upTo": 4.7,
+     "label": "低温相当（仮想）"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "SIM-S0007-P01",
+   "title": "信号電圧が5V付近に張り付く（1）",
+   "faults": [
+    {
+     "target": "WS",
+     "type": "open"
+    }
+   ],
+   "setup": {
+    "switches": {}
+   },
+   "symptom": "ECUが「信号電圧が高すぎる（断線）」と判定している。",
+   "hint": "センサのコネクタ側（T点）とECU側（S点）の電圧を比べよう。"
+  },
+  {
+   "id": "SIM-S0007-P02",
+   "title": "信号電圧が0V付近になる",
+   "faults": [
+    {
+     "target": "WS",
+     "type": "groundShort"
+    }
+   ],
+   "setup": {
+    "switches": {}
+   },
+   "symptom": "ECUが「信号電圧が低すぎる（短絡）」と判定している。",
+   "hint": "電源を切って、信号線とボディアースの間の抵抗を測ろう。センサを外すとどうなるか考える。"
+  },
+  {
+   "id": "SIM-S0007-P03",
+   "title": "信号電圧が5V付近に張り付く（2）",
+   "faults": [
+    {
+     "target": "WE",
+     "type": "open"
+    }
+   ],
+   "setup": {
+    "switches": {}
+   },
+   "symptom": "ECUが「信号電圧が高すぎる（断線）」と判定している。信号線（S–T）の導通は正常だった。",
+   "hint": "センサの両端、センサアース側（U点）の電圧に注目しよう。"
+  },
+  {
+   "id": "SIM-S0007-P04",
+   "title": "信号電圧が5Vを超える",
+   "faults": [
+    {
+     "target": "WS",
+     "type": "powerShort"
+    }
+   ],
+   "setup": {
+    "switches": {}
+   },
+   "symptom": "ECUが「信号電圧が高すぎる」と判定している。信号電圧が5Vより高い。",
+   "hint": "5Vより高い電圧はどこから来るのか。信号線の電圧を測ろう。"
+  },
+  {
+   "id": "SIM-S0007-P05",
+   "title": "表示温度がずれる（判定範囲内）",
+   "faults": [
+    {
+     "target": "WS",
+     "type": "highR",
+     "value": 3000
+    }
+   ],
+   "setup": {
+    "switches": {}
+   },
+   "symptom": "異常判定は出ていないが、実際より低温側の値を示している（中温のはずが低温寄り）。",
+   "hint": "センサの両端電圧と、信号線（S–T）の電圧降下を測ろう。"
+  }
+ ]
+}

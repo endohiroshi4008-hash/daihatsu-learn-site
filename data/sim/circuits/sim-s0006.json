@@ -1,0 +1,207 @@
+{
+ "schema": "dlearn-circuit/1.0",
+ "revision": 1,
+ "status": "draft",
+ "isEducational": true,
+ "notice": "教育用の仮想回路です。実車の回路・配線・規定値ではありません。部品の値は計算しやすい仮の値です。",
+ "view": {
+  "w": 380,
+  "h": 300
+ },
+ "id": "SIM-S0006",
+ "title": "アース側制御回路（マイナス側スイッチ）",
+ "category": "lowside",
+ "level": 2,
+ "description": "スイッチをランプのアース側に入れた回路。スイッチOFFのとき、ランプの両端はどちらも電源電圧になる。",
+ "goals": [
+  "アース側制御ではスイッチOFF時もランプに電源電圧が来ていることを確かめる",
+  "スイッチとランプの間の配線がボディに触れると、ランプが消えなくなる理由を説明できる",
+  "電源側制御とアース側制御で、故障時の症状が違うことを理解する"
+ ],
+ "powerNode": "B",
+ "nodes": [
+  {
+   "id": "A",
+   "x": 40,
+   "y": 50,
+   "label": "A"
+  },
+  {
+   "id": "B",
+   "x": 120,
+   "y": 50,
+   "label": "B"
+  },
+  {
+   "id": "C",
+   "x": 320,
+   "y": 50,
+   "label": "C",
+   "lx": -6,
+   "ly": 16
+  },
+  {
+   "id": "D",
+   "x": 320,
+   "y": 150,
+   "label": "D",
+   "lx": 8,
+   "ly": 4
+  },
+  {
+   "id": "E",
+   "x": 320,
+   "y": 230,
+   "label": "E"
+  },
+  {
+   "id": "F",
+   "x": 240,
+   "y": 230,
+   "label": "F"
+  },
+  {
+   "id": "G",
+   "x": 160,
+   "y": 230,
+   "label": "G"
+  },
+  {
+   "id": "N",
+   "x": 40,
+   "y": 230,
+   "label": "N",
+   "lx": 8,
+   "ly": 4
+  }
+ ],
+ "elements": [
+  {
+   "id": "BAT",
+   "type": "battery",
+   "a": "A",
+   "b": "N",
+   "label": "バッテリー 12V（仮想）",
+   "V": 12,
+   "r": 0.02
+  },
+  {
+   "id": "G0",
+   "type": "ground",
+   "a": "N",
+   "b": "GND",
+   "label": "バッテリーアース",
+   "gx": 40,
+   "gy": 270
+  },
+  {
+   "id": "F1",
+   "type": "fuse",
+   "a": "A",
+   "b": "B",
+   "label": "ヒューズ 10A",
+   "rating": 10
+  },
+  {
+   "id": "W1",
+   "type": "wire",
+   "a": "B",
+   "b": "C",
+   "label": "配線 B–C"
+  },
+  {
+   "id": "L1",
+   "type": "lamp",
+   "a": "C",
+   "b": "D",
+   "label": "ランプ（24W相当）",
+   "R": 6,
+   "ratedV": 12
+  },
+  {
+   "id": "W2",
+   "type": "wire",
+   "a": "D",
+   "b": "E",
+   "label": "配線 D–E"
+  },
+  {
+   "id": "C1",
+   "type": "connector",
+   "a": "E",
+   "b": "F",
+   "label": "コネクタ"
+  },
+  {
+   "id": "SW1",
+   "type": "switch",
+   "a": "F",
+   "b": "G",
+   "label": "スイッチ（アース側）",
+   "state": "off",
+   "controllable": true
+  },
+  {
+   "id": "G1",
+   "type": "ground",
+   "a": "G",
+   "b": "GND",
+   "label": "アース",
+   "gx": 160,
+   "gy": 270
+  }
+ ],
+ "problems": [
+  {
+   "id": "SIM-S0006-P01",
+   "title": "スイッチを切ってもランプが消えない",
+   "faults": [
+    {
+     "target": "W2",
+     "type": "groundShort"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "off"
+    }
+   },
+   "symptom": "スイッチを切っても、ランプが点灯したまま消えない。ヒューズは正常。",
+   "hint": "スイッチOFFの状態で、ランプのアース側（D点）の電圧を測ろう。アース側制御ではOFF時に何Vになるはずか。"
+  },
+  {
+   "id": "SIM-S0006-P02",
+   "title": "常に点灯したまま（スイッチ側）",
+   "faults": [
+    {
+     "target": "SW1",
+     "type": "switchStuckClosed"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "off"
+    }
+   },
+   "symptom": "スイッチを切っても、ランプが点灯したまま消えない。",
+   "hint": "スイッチOFFで、スイッチの両端（F点とG点）の電圧を測ろう。"
+  },
+  {
+   "id": "SIM-S0006-P03",
+   "title": "スイッチを入れても点かない",
+   "faults": [
+    {
+     "target": "L1",
+     "type": "open"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れてもランプが点灯しない。ヒューズは正常。",
+   "hint": "スイッチONで、ランプの両端の電圧をアース基準で測ろう。"
+  }
+ ]
+}

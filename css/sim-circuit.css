@@ -1,0 +1,143 @@
+/* 電気回路シミュレーター（.simc 配下だけに効く）。サイト本体の CSS 変数を使い、無い場合は既定値。 */
+.simc {
+  --sc-line: var(--text, #1d232a);
+  --sc-muted: var(--muted, #5b6672);
+  --sc-surface: var(--surface, #fff);
+  --sc-flow: #d9480f;
+  --sc-red: #c92a2a;
+  --sc-ok: var(--ok, #1d7a46);
+  --sc-ng: var(--ng, #b3261e);
+  --sc-warn: var(--warn, #8a5a00);
+  --sc-pot: #1f4e79;
+}
+:root[data-theme="dark"] .simc { --sc-flow: #ff922b; --sc-red: #ff6b6b; --sc-pot: #8cc4ff; }
+.simc h2 { margin: .2em 0 .1em; font-size: 1.2rem; }
+.simc h3 { font-size: 1rem; margin: 0 0 .4em; }
+.simc h4 { font-size: .9rem; margin: .9em 0 .3em; }
+.simc .small { font-size: .82rem; }
+.simc .muted { color: var(--sc-muted); }
+.simc-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.simc-modeseg { margin: 8px 0; display: flex; }
+.simc-modeseg button { flex: 1; }
+.simc-notice { background: var(--primary-weak, #e6eef7); padding: 6px 10px; border-radius: 8px; }
+
+/* 回路図：スマートフォンでは画面幅いっぱい、図の下に表示切替 */
+.simc-diagram { margin: 8px 0; background: var(--bg, #f6f7f9); padding-bottom: 2px; }
+.simc-diagram.pinned { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 2; box-shadow: 0 6px 8px -8px rgba(0,0,0,.3); }
+.simc-diagram.pinned .simc-svg { max-height: 42vh; }
+@media (max-height: 600px) { .simc-diagram.pinned { position: static; } }
+.simc-svgwrap { background: var(--sc-surface); border: 1px solid var(--line, #d9dee4); border-radius: 10px; overflow: hidden; touch-action: manipulation; }
+.simc-svg { display: block; width: 100%; height: auto; max-height: 52vh; user-select: none; -webkit-user-select: none; }
+.simc-ov { margin-top: 4px; align-items: center; }
+.simc-ov .chip[disabled] { opacity: .45; }
+.simc-ovnote { flex: none; }
+
+.simc-svg .w { stroke: var(--sc-line); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.simc-svg .w.internal { stroke-dasharray: 3 2; opacity: .7; }
+.simc-svg .sym-body { fill: var(--sc-surface); stroke: var(--sc-line); stroke-width: 1.6; }
+.simc-svg .sym-body.lamp.ok { fill: #ffe066; }
+.simc-svg .sym-body.lamp.weak { fill: #fff3bf; }
+.simc-svg .sym-body.lamp.ng { fill: #ffa94d; }
+.simc-svg .sym-body.motor.ok { fill: #c3fae8; }
+.simc-svg .sym-body.motor.weak { fill: #e6fcf5; }
+.simc-svg .sym-body.blown { fill: #ffe3e3; stroke: var(--sc-ng); }
+.simc-svg .sym-line { stroke: var(--sc-line); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.simc-svg .sym-line.thick { stroke-width: 2.4; }
+.simc-svg .sym-line.thicker { stroke-width: 4.5; }
+.simc-svg .sym-dot { fill: var(--sc-surface); stroke: var(--sc-line); stroke-width: 1.5; }
+.simc-svg .sym-link { stroke: var(--sc-muted); stroke-width: 1.2; stroke-dasharray: 3 3; fill: none; }
+.simc-svg .sym-text { font-size: 12px; font-weight: 700; fill: var(--sc-line); }
+.simc-svg .sym-small { font-size: 8px; font-weight: 700; fill: var(--sc-line); }
+.simc-svg .el-label { font-size: 10.5px; fill: var(--sc-line); font-weight: 600; paint-order: stroke; stroke: var(--sc-surface); stroke-width: 3px; }
+.simc-svg .el-label.small { font-size: 9px; font-weight: 400; fill: var(--sc-muted); }
+.simc-svg .node { fill: var(--sc-line); }
+.simc-svg .node.internal { fill: var(--sc-muted); }
+.simc-svg .node-label { font-size: 11px; font-weight: 700; fill: var(--sc-line); paint-order: stroke; stroke: var(--sc-surface); stroke-width: 3.5px; }
+.simc-svg .node-label .pot { fill: var(--sc-pot); font-weight: 700; font-size: 10px; }
+.simc-svg .node-label .pot.float { fill: var(--sc-warn); }
+.simc-svg .node-label .pot-normal { fill: var(--sc-muted); font-weight: 400; font-size: 9px; }
+.simc-svg .simc-box { fill: none; stroke: var(--sc-muted); stroke-dasharray: 5 3; }
+.simc-svg .simc-boxlabel { font-size: 10px; fill: var(--sc-muted); }
+.simc-svg .flow { stroke: var(--sc-flow); stroke-width: 3.2; fill: none; opacity: .85; stroke-dasharray: 7 6; animation: simc-flow 0.9s linear infinite; }
+.simc-svg .flow.big { stroke-width: 5; }
+.simc-svg .flow-arrow { fill: var(--sc-flow); }
+@keyframes simc-flow { from { stroke-dashoffset: 13; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .simc-svg .flow { animation: none; stroke-dasharray: none; } }
+.simc-svg .sel { stroke: var(--primary, #1f4e79); stroke-width: 12; opacity: .18; stroke-linecap: round; fill: none; }
+.simc-svg .fault-mark circle { fill: none; stroke: var(--sc-ng); stroke-width: 2.2; stroke-dasharray: 4 3; }
+.simc-svg .fault-mark text { fill: var(--sc-ng); font-size: 10px; font-weight: 700; paint-order: stroke; stroke: var(--sc-surface); stroke-width: 3px; }
+.simc-svg .probe circle { stroke-width: 2; }
+.simc-svg .probe.red circle { fill: rgba(201, 42, 42, .18); stroke: var(--sc-red); }
+.simc-svg .probe.black circle { fill: rgba(0, 0, 0, .12); stroke: var(--sc-line); }
+.simc-svg .probe text { font-size: 11px; font-weight: 700; fill: var(--sc-line); pointer-events: none; }
+.simc-svg .hit-node { fill: transparent; cursor: pointer; }
+.simc-svg .hit-el { fill: transparent; cursor: pointer; }
+.simc-svg .hit-node:hover { fill: rgba(31, 78, 121, .12); }
+.simc-svg .hit-el:hover { fill: rgba(31, 78, 121, .08); }
+
+/* テスター */
+.simc-meter { position: relative; }
+.simc-meterseg { display: flex; margin-bottom: 6px; }
+.simc-meterseg button { flex: 1; padding: 8px 4px; }
+.simc-guide { margin: 4px 0; }
+.simc-probes { margin: 6px 0; }
+.simc-probes .pr { display: inline-block; margin-right: 12px; font-weight: 600; font-size: .9rem; }
+.simc-probes .pr.red { color: var(--sc-red); }
+.simc-probes .btn-row { margin: 6px 0; }
+.simc .btn.small { min-height: 40px; padding: 6px 12px; font-size: .88rem; }
+.simc-reading { display: flex; flex-direction: column; gap: 2px; border: 2px solid var(--line, #d9dee4); border-radius: 10px; padding: 8px 12px; background: var(--sc-surface); margin: 8px 0; }
+.simc-reading .val { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 1.2; }
+.simc-reading.empty .val { color: var(--sc-muted); }
+.simc-reading.bad { border-color: var(--sc-ng); }
+.simc-reading.bad .val { color: var(--sc-ng); }
+.simc-reading .normal.diff, .simc .diff { color: var(--sc-ng); font-weight: 700; }
+.simc-reading .btn { align-self: flex-start; margin-top: 4px; }
+.simc-comments { margin: 4px 0 0; padding-left: 1.2em; }
+.simc-misuse summary { cursor: pointer; font-size: .88rem; color: var(--sc-muted); min-height: 36px; display: flex; align-items: center; }
+
+/* 選択中の部品・操作 */
+.simc-selhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.simc-selhead h3 { margin: 0; }
+.simc-opgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.simc-toggle { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; min-height: 52px; }
+.simc-toggle b { font-size: .95rem; }
+.simc-toggle.on { border-color: var(--sc-ok); background: var(--ok-weak, #e4f4ea); }
+.simc-toggle.on b { color: var(--sc-ok); }
+.simc-field { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; font-size: .88rem; }
+.simc-field select, .simc-field input { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line, #d9dee4); border-radius: 8px; background: var(--sc-surface); }
+
+/* 状態 */
+.simc-states { list-style: none; padding: 0; margin: 0; }
+.simc-states li { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 8px 0 8px 10px; border-bottom: 1px solid var(--line, #d9dee4); border-left: 4px solid var(--line, #d9dee4); }
+.simc-states li:last-child { border-bottom: 0; }
+.simc-states .lbl { flex: 1 1 60%; min-width: 0; }
+.simc-states .st { font-weight: 700; }
+.simc-states .nm { flex-basis: 100%; color: var(--sc-muted); }
+.simc-states .lv-ok { border-left-color: var(--sc-ok); }
+.simc-states .lv-weak { border-left-color: #f59f00; }
+.simc-states .lv-off { border-left-color: var(--sc-muted); }
+.simc-states .lv-ng { border-left-color: var(--sc-ng); }
+.simc-states .lv-ng .st { color: var(--sc-ng); }
+.simc-warn { color: var(--sc-ng); padding-left: 1.2em; }
+
+/* 演習 */
+.simc-rowbtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.simc-rowbtn:hover { background: var(--primary-weak, #e6eef7); }
+.simc-result .verdict { font-size: 1.3rem; }
+.simc-result .verdict.ok { color: var(--sc-ok); }
+.simc-result .verdict.weak { color: var(--sc-warn); }
+.simc-result .verdict.ng { color: var(--sc-ng); }
+.simc-result ul { padding-left: 1.2em; }
+.simc-review li.abn b { color: var(--sc-ng); }
+.simc .improper { color: var(--sc-ng); font-weight: 700; font-size: .82rem; }
+
+/* 記録 */
+.simc-loglist { padding-left: 1.6em; margin: 6px 0; }
+.simc-loglist li { padding: 4px 0; border-bottom: 1px dashed var(--line, #d9dee4); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.simc-loglist li .what { flex-basis: 100%; font-size: .85rem; }
+.simc-loglist li.improper b { color: var(--sc-ng); }
+.simc-about summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+
+.simc-pickwrap summary { cursor: pointer; font-size: .88rem; color: var(--primary, #1f4e79); min-height: 40px; display: flex; align-items: center; }
+.simc-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+label.simc-pick { display: flex; }

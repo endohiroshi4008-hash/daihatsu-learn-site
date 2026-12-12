@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="326" viewBox="0 0 1070 326" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="26" font-size="17" font-weight="bold" fill="#1a1a1a">ムーヴの世代比較（3代目〜7代目）</text>
+<rect x="160" y="64" width="176" height="28" fill="#e8eef7"/>
+<text x="166" y="83" font-weight="bold" fill="#1a1a1a">3代目 L150S系</text>
+<rect x="340" y="64" width="176" height="28" fill="#e8eef7"/>
+<text x="346" y="83" font-weight="bold" fill="#1a1a1a">4代目 L175S系</text>
+<rect x="520" y="64" width="176" height="28" fill="#e8eef7"/>
+<text x="526" y="83" font-weight="bold" fill="#1a1a1a">5代目 LA100S系</text>
+<rect x="700" y="64" width="176" height="28" fill="#e8eef7"/>
+<text x="706" y="83" font-weight="bold" fill="#1a1a1a">6代目 LA150S系</text>
+<rect x="880" y="64" width="176" height="28" fill="#e8eef7"/>
+<text x="886" y="83" font-weight="bold" fill="#1a1a1a">7代目 LA850S系</text>
+<rect x="10" y="96" width="144" height="28" fill="#f4f4f4"/>
+<text x="16" y="114" font-weight="bold" fill="#1a1a1a">発売</text>
+<rect x="160" y="96" width="176" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="114" fill="#1a1a1a">2002年10月</text>
+<rect x="340" y="96" width="176" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="346" y="114" fill="#1a1a1a">2006年10月</text>
+<rect x="520" y="96" width="176" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="526" y="114" fill="#1a1a1a">2010年12月</text>
+<rect x="700" y="96" width="176" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="706" y="114" fill="#1a1a1a">2014年12月</text>
+<rect x="880" y="96" width="176" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="886" y="114" fill="#1a1a1a">2025年6月</text>
+<rect x="10" y="128" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="146" font-weight="bold" fill="#1a1a1a">エンジン</text>
+<rect x="160" y="128" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="146" fill="#1a1a1a">EF-VE・EF-DET</text>
+<text x="166" y="164" fill="#1a1a1a">JB-DET（4気筒ターボ）</text>
+<rect x="340" y="128" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="346" y="146" fill="#1a1a1a">KF-VE・KF-DET</text>
+<rect x="520" y="128" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="526" y="146" fill="#1a1a1a">KF（第2世代）</text>
+<text x="526" y="164" fill="#1a1a1a">i-EGR</text>
+<rect x="700" y="128" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="706" y="146" fill="#1a1a1a">（発表資料に型式名なし）</text>
+<rect x="880" y="128" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="886" y="146" fill="#1a1a1a">NA・ターボ</text>
+<text x="886" y="164" fill="#1a1a1a">（諸元表はKF型）</text>
+<rect x="10" y="178" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="196" font-weight="bold" fill="#1a1a1a">変速機</text>
+<rect x="160" y="178" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="196" fill="#1a1a1a">5MT・4AT（ESAT）</text>
+<text x="166" y="214" fill="#1a1a1a">CVT（カスタムX）</text>
+<rect x="340" y="178" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="346" y="196" fill="#1a1a1a">CVT（インプット</text>
+<text x="346" y="214" fill="#1a1a1a">リダクション方式）ほか</text>
+<rect x="520" y="178" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="526" y="196" fill="#1a1a1a">全グレードCVT</text>
+<rect x="700" y="178" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="706" y="196" fill="#1a1a1a">CVT（ターボ車）</text>
+<rect x="880" y="178" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="886" y="196" fill="#1a1a1a">CVT／RSはD-CVT</text>
+<rect x="10" y="228" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="246" font-weight="bold" fill="#1a1a1a">主な新機構</text>
+<rect x="160" y="228" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="246" fill="#1a1a1a"></text>
+<rect x="340" y="228" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="346" y="246" fill="#1a1a1a"></text>
+<rect x="520" y="228" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="526" y="246" fill="#1a1a1a">eco IDLE</text>
+<text x="526" y="264" fill="#1a1a1a">2012年 スマアシ</text>
+<rect x="700" y="228" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="706" y="246" fill="#1a1a1a">Dモノコック・Dアシスト</text>
+<text x="706" y="264" fill="#1a1a1a">樹脂バックドア</text>
+<rect x="880" y="228" width="176" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="886" y="246" fill="#1a1a1a">後席スライドドア</text>
+<text x="886" y="264" fill="#1a1a1a">電動パーキングブレーキ</text>
+<text x="10" y="302" font-size="11" fill="#555555">出典: ダイハツ工業の発表資料（2002・2006・2010・2012・2014・2025年）と確認時点の主要諸元表。空欄は資料で未確認。自作の比較表。</text>
+</svg>

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "SIM-S0001",
+  "revision": 1,
+  "status": "draft",
+  "title": "直列回路の基本",
+  "category": "series",
+  "level": 1,
+  "file": "sim-s0001.json",
+  "isEducational": true,
+  "problemCount": 3
+ },
+ {
+  "id": "SIM-S0002",
+  "revision": 1,
+  "status": "draft",
+  "title": "並列回路の基本",
+  "category": "parallel",
+  "level": 1,
+  "file": "sim-s0002.json",
+  "isEducational": true,
+  "problemCount": 3
+ },
+ {
+  "id": "SIM-S0003",
+  "revision": 1,
+  "status": "draft",
+  "title": "複合回路（直列＋並列）",
+  "category": "combined",
+  "level": 2,
+  "file": "sim-s0003.json",
+  "isEducational": true,
+  "problemCount": 3
+ },
+ {
+  "id": "SIM-S0004",
+  "revision": 1,
+  "status": "draft",
+  "title": "リレー回路",
+  "category": "relay",
+  "level": 2,
+  "file": "sim-s0004.json",
+  "isEducational": true,
+  "problemCount": 4
+ },
+ {
+  "id": "SIM-S0005",
+  "revision": 1,
+  "status": "draft",
+  "title": "電源側制御回路（プラス側スイッチ）",
+  "category": "highside",
+  "level": 2,
+  "file": "sim-s0005.json",
+  "isEducational": true,
+  "problemCount": 3
+ },
+ {
+  "id": "SIM-S0006",
+  "revision": 1,
+  "status": "draft",
+  "title": "アース側制御回路（マイナス側スイッチ）",
+  "category": "lowside",
+  "level": 2,
+  "file": "sim-s0006.json",
+  "isEducational": true,
+  "problemCount": 3
+ },
+ {
+  "id": "SIM-S0007",
+  "revision": 1,
+  "status": "draft",
+  "title": "センサ回路（5V電源・プルアップ）",
+  "category": "sensor",
+  "level": 3,
+  "file": "sim-s0007.json",
+  "isEducational": true,
+  "problemCount": 5
+ },
+ {
+  "id": "SIM-S0008",
+  "revision": 1,
+  "status": "draft",
+  "title": "モータ回路（リレー・アース側制御）",
+  "category": "motor",
+  "level": 3,
+  "file": "sim-s0008.json",
+  "isEducational": true,
+  "problemCount": 4
+ },
+ {
+  "id": "SIM-S0009",
+  "revision": 1,
+  "status": "draft",
+  "title": "灯火装置回路（テール・番号灯）",
+  "category": "lighting",
+  "level": 2,
+  "file": "sim-s0009.json",
+  "isEducational": true,
+  "problemCount": 4
+ },
+ {
+  "id": "SIM-S0010",
+  "revision": 1,
+  "status": "draft",
+  "title": "教材の机上回路（12V・負荷6Ω）",
+  "category": "series",
+  "level": 1,
+  "file": "sim-s0010.json",
+  "isEducational": true,
+  "problemCount": 4
+ }
+]

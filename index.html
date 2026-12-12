@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f4e79">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>整備実務ノート</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="整備ノート">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/sim-circuit.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="topbar">
+  <button class="icon-btn" id="back-btn" aria-label="戻る" hidden>←</button>
+  <h1 class="topbar-title" id="page-title">整備実務ノート</h1>
+  <a class="icon-btn" href="#/search" aria-label="検索">🔍</a>
+  <a class="icon-btn" href="#/settings" aria-label="設定">⚙</a>
+</header>
+<div id="sample-banner" class="sample-banner" hidden>
+  テストデータ（架空）を含みます。実車の整備には使用できません。
+</div>
+<main id="main" tabindex="-1"><p class="loading">読み込み中…</p></main>
+<nav class="tabbar" aria-label="主要メニュー">
+  <a href="#/" data-tab="home"><span aria-hidden="true">⌂</span>ホーム</a>
+  <a href="#/learn" data-tab="learn"><span aria-hidden="true">📘</span>学ぶ</a>
+  <a href="#/lookup" data-tab="lookup"><span aria-hidden="true">🔎</span>調べる</a>
+  <a href="#/practice" data-tab="practice"><span aria-hidden="true">✎</span>練習</a>
+  <a href="#/records" data-tab="records"><span aria-hidden="true">📊</span>記録</a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

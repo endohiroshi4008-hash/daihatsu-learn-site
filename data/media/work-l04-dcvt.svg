@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 237" role="img" aria-label="ベルトモードではベルトを通る。スプリットモードではベルトとギヤの二経路に分かれて合流する。">
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path fill="#17635f" d="M0 0L5 2.5 0 5Z"/></marker></defs>
+<g fill="#183342" font-size="16" font-weight="700"><text x="4" y="21">ベルトモード</text><text x="4" y="119">スプリットモード</text></g>
+<g fill="none" stroke="#17635f" stroke-width="2.8" marker-end="url(#tip)"><path d="M48 57 H103"/><path d="M203 57 H259"/><path d="M48 183 H70 V155 H103"/><path d="M70 183 V211 H103"/><path d="M203 155 H232 V183 H259"/><path d="M203 211 H232 V183 H259"/></g>
+<g fill="#e0f2ee" stroke="#14756c"><rect x="106" y="37" rx="6" width="96" height="40"/><rect x="106" y="135" rx="6" width="96" height="40"/><rect x="106" y="191" rx="6" width="96" height="40" fill="#e9eef6" stroke="#4e6280"/></g>
+<g text-anchor="middle" font-size="16" fill="#152c38"><text x="23" y="63">入力</text><text x="286" y="63">出力</text><text x="23" y="189">入力</text><text x="286" y="189">出力</text><text x="154" y="63">ベルト</text><text x="154" y="161">ベルト</text><text x="154" y="217">ギヤ</text></g></svg>

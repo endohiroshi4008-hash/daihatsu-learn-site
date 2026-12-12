@@ -1,0 +1,290 @@
+{
+ "schema": "dlearn-circuit/1.0",
+ "revision": 1,
+ "status": "draft",
+ "isEducational": true,
+ "notice": "教育用の仮想回路です。実車の回路・配線・規定値ではありません。部品の値は計算しやすい仮の値です。",
+ "view": {
+  "w": 360,
+  "h": 300
+ },
+ "id": "SIM-S0008",
+ "title": "モータ回路（リレー・アース側制御）",
+ "category": "motor",
+ "level": 3,
+ "description": "リレーでモータを動かす回路。リレーのコイルはアース側のスイッチ（ECUなどの役割）で制御する。モータは運転中の等価抵抗で近似している。",
+ "goals": [
+  "大電流のモータ回路では、わずかな接触抵抗でも電圧降下が大きくなることを確かめる",
+  "コイルのアース側制御で、スイッチOFF時のコイル両端の電圧を説明できる",
+  "負荷回路と制御回路を分けて故障を切り分ける"
+ ],
+ "powerNode": "I",
+ "faultDefaults": {
+  "highR": 1,
+  "contactPoor": 1
+ },
+ "nodes": [
+  {
+   "id": "A",
+   "x": 40,
+   "y": 50,
+   "label": "A"
+  },
+  {
+   "id": "H",
+   "x": 100,
+   "y": 50,
+   "label": "H",
+   "lx": 6,
+   "ly": -6
+  },
+  {
+   "id": "I",
+   "x": 170,
+   "y": 50,
+   "label": "I"
+  },
+  {
+   "id": "J",
+   "x": 270,
+   "y": 50,
+   "label": "J",
+   "lx": -6,
+   "ly": -6
+  },
+  {
+   "id": "K",
+   "x": 330,
+   "y": 50,
+   "label": "K",
+   "lx": -6,
+   "ly": 16
+  },
+  {
+   "id": "P",
+   "x": 330,
+   "y": 210,
+   "label": "P",
+   "lx": -6,
+   "ly": -6
+  },
+  {
+   "id": "B",
+   "x": 100,
+   "y": 130,
+   "label": "B",
+   "lx": -6,
+   "ly": -6
+  },
+  {
+   "id": "C",
+   "x": 160,
+   "y": 130,
+   "label": "C",
+   "lx": -4,
+   "ly": -10
+  },
+  {
+   "id": "D",
+   "x": 280,
+   "y": 130,
+   "label": "D",
+   "lx": -6,
+   "ly": 16
+  },
+  {
+   "id": "E",
+   "x": 280,
+   "y": 200,
+   "label": "E",
+   "lx": -6,
+   "ly": 4
+  },
+  {
+   "id": "N",
+   "x": 40,
+   "y": 250,
+   "label": "N",
+   "lx": 8,
+   "ly": 4
+  }
+ ],
+ "elements": [
+  {
+   "id": "BAT",
+   "type": "battery",
+   "a": "A",
+   "b": "N",
+   "label": "バッテリー 12V（仮想）",
+   "V": 12,
+   "r": 0.02
+  },
+  {
+   "id": "G0",
+   "type": "ground",
+   "a": "N",
+   "b": "GND",
+   "label": "バッテリーアース",
+   "gx": 40,
+   "gy": 285
+  },
+  {
+   "id": "W0",
+   "type": "wire",
+   "a": "A",
+   "b": "H",
+   "label": "配線 A–H"
+  },
+  {
+   "id": "F2",
+   "type": "fuse",
+   "a": "H",
+   "b": "I",
+   "label": "ヒューズ 20A（モータ）",
+   "rating": 20
+  },
+  {
+   "id": "K1",
+   "type": "relay",
+   "a": "C",
+   "b": "D",
+   "label": "リレー",
+   "ca": "I",
+   "cb": "J",
+   "R": 80,
+   "pickup": 7,
+   "dropout": 3
+  },
+  {
+   "id": "C1",
+   "type": "connector",
+   "a": "J",
+   "b": "K",
+   "label": "コネクタ",
+   "lx": 0,
+   "ly": -10
+  },
+  {
+   "id": "M1",
+   "type": "motor",
+   "a": "K",
+   "b": "P",
+   "label": "モータ（運転時1.5Ω相当）",
+   "R": 1.5,
+   "ratedV": 12
+  },
+  {
+   "id": "G2",
+   "type": "ground",
+   "a": "P",
+   "b": "GND",
+   "label": "モータアース",
+   "gx": 330,
+   "gy": 245
+  },
+  {
+   "id": "F1",
+   "type": "fuse",
+   "a": "H",
+   "b": "B",
+   "label": "ヒューズ 5A（制御）",
+   "rating": 5
+  },
+  {
+   "id": "W2",
+   "type": "wire",
+   "a": "B",
+   "b": "C",
+   "label": "配線 B–C"
+  },
+  {
+   "id": "SW1",
+   "type": "switch",
+   "a": "D",
+   "b": "E",
+   "label": "制御スイッチ（アース側）",
+   "state": "off",
+   "controllable": true
+  },
+  {
+   "id": "G1",
+   "type": "ground",
+   "a": "E",
+   "b": "GND",
+   "label": "アース1",
+   "gx": 280,
+   "gy": 240
+  }
+ ],
+ "problems": [
+  {
+   "id": "SIM-S0008-P01",
+   "title": "モータの回転が遅い",
+   "faults": [
+    {
+     "target": "C1",
+     "type": "contactPoor",
+     "value": 1
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れるとモータは回るが、回転が遅い。",
+   "hint": "モータ回路の各部の電圧降下を、モータを回した状態で測ろう。"
+  },
+  {
+   "id": "SIM-S0008-P02",
+   "title": "リレーは作動するがモータが回らない",
+   "faults": [
+    {
+     "target": "K1",
+     "type": "relayStuckOpen"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れるとリレーのコイルには電圧がかかるが、モータが回らない。",
+   "hint": "リレー接点の入口（I点）と出口（J点）の電圧を測ろう。"
+  },
+  {
+   "id": "SIM-S0008-P03",
+   "title": "スイッチを切ってもモータが止まらない",
+   "faults": [
+    {
+     "target": "SW1",
+     "type": "switchStuckClosed"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "off"
+    }
+   },
+   "symptom": "スイッチを切ってもモータが回り続ける。",
+   "hint": "スイッチOFFで、コイルのアース側（D点）の電圧を測ろう。アース側制御ではOFF時に何Vになるはずか。"
+  },
+  {
+   "id": "SIM-S0008-P04",
+   "title": "モータが回らない（モータ単体は正常）",
+   "faults": [
+    {
+     "target": "G2",
+     "type": "open"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れてもモータが回らない。モータを単体で点検すると正常だった。",
+   "hint": "モータの電源側（K点）とアース側（P点）の電圧を測ろう。"
+  }
+ ]
+}

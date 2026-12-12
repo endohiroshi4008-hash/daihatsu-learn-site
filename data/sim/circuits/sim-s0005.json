@@ -1,0 +1,210 @@
+{
+ "schema": "dlearn-circuit/1.0",
+ "revision": 1,
+ "status": "draft",
+ "isEducational": true,
+ "notice": "教育用の仮想回路です。実車の回路・配線・規定値ではありません。部品の値は計算しやすい仮の値です。",
+ "view": {
+  "w": 360,
+  "h": 300
+ },
+ "id": "SIM-S0005",
+ "title": "電源側制御回路（プラス側スイッチ）",
+ "category": "highside",
+ "level": 2,
+ "description": "スイッチをランプの電源側に入れた回路。スイッチOFFのとき、ランプの両端はどちらも0Vになる。",
+ "goals": [
+  "電源側制御ではスイッチOFF時にランプの両端が0Vになることを確かめる",
+  "電源側の配線がボディに触れると（アース短絡）ヒューズが切れる理由を説明できる",
+  "電圧降下の測定で接触不良を見つける"
+ ],
+ "powerNode": "B",
+ "nodes": [
+  {
+   "id": "A",
+   "x": 40,
+   "y": 50,
+   "label": "A"
+  },
+  {
+   "id": "B",
+   "x": 110,
+   "y": 50,
+   "label": "B"
+  },
+  {
+   "id": "C",
+   "x": 170,
+   "y": 50,
+   "label": "C"
+  },
+  {
+   "id": "D",
+   "x": 250,
+   "y": 50,
+   "label": "D"
+  },
+  {
+   "id": "E",
+   "x": 320,
+   "y": 50,
+   "label": "E",
+   "lx": -6,
+   "ly": 16
+  },
+  {
+   "id": "F",
+   "x": 320,
+   "y": 110,
+   "label": "F",
+   "lx": 8,
+   "ly": 4
+  },
+  {
+   "id": "G",
+   "x": 320,
+   "y": 230,
+   "label": "G",
+   "lx": 8,
+   "ly": 4
+  },
+  {
+   "id": "N",
+   "x": 40,
+   "y": 230,
+   "label": "N",
+   "lx": 8,
+   "ly": 4
+  }
+ ],
+ "elements": [
+  {
+   "id": "BAT",
+   "type": "battery",
+   "a": "A",
+   "b": "N",
+   "label": "バッテリー 12V（仮想）",
+   "V": 12,
+   "r": 0.02
+  },
+  {
+   "id": "G0",
+   "type": "ground",
+   "a": "N",
+   "b": "GND",
+   "label": "バッテリーアース",
+   "gx": 40,
+   "gy": 270
+  },
+  {
+   "id": "F1",
+   "type": "fuse",
+   "a": "A",
+   "b": "B",
+   "label": "ヒューズ 10A",
+   "rating": 10
+  },
+  {
+   "id": "W1",
+   "type": "wire",
+   "a": "B",
+   "b": "C",
+   "label": "配線 B–C"
+  },
+  {
+   "id": "SW1",
+   "type": "switch",
+   "a": "C",
+   "b": "D",
+   "label": "スイッチ",
+   "state": "off",
+   "controllable": true
+  },
+  {
+   "id": "W2",
+   "type": "wire",
+   "a": "D",
+   "b": "E",
+   "label": "配線 D–E"
+  },
+  {
+   "id": "C1",
+   "type": "connector",
+   "a": "E",
+   "b": "F",
+   "label": "コネクタ"
+  },
+  {
+   "id": "L1",
+   "type": "lamp",
+   "a": "F",
+   "b": "G",
+   "label": "ランプ（24W相当）",
+   "R": 6,
+   "ratedV": 12
+  },
+  {
+   "id": "G1",
+   "type": "ground",
+   "a": "G",
+   "b": "GND",
+   "label": "アース",
+   "gx": 320,
+   "gy": 270
+  }
+ ],
+ "problems": [
+  {
+   "id": "SIM-S0005-P01",
+   "title": "スイッチを入れるとヒューズが切れる",
+   "faults": [
+    {
+     "target": "W2",
+     "type": "groundShort"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れた瞬間にヒューズが切れる。ヒューズを交換しても、スイッチを入れると再び切れる。",
+   "hint": "ヒューズを外し、電源を切った状態で、各点とアースとの間の抵抗（導通）を測ろう。"
+  },
+  {
+   "id": "SIM-S0005-P02",
+   "title": "ランプが暗い",
+   "faults": [
+    {
+     "target": "C1",
+     "type": "contactPoor",
+     "value": 3
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れると点灯するが暗い。",
+   "hint": "点灯させた状態で、各部品・コネクタの両端の電圧（電圧降下）を測ろう。"
+  },
+  {
+   "id": "SIM-S0005-P03",
+   "title": "スイッチを入れても点かない",
+   "faults": [
+    {
+     "target": "SW1",
+     "type": "switchStuckOpen"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチを入れてもランプが点灯しない。ヒューズは正常。",
+   "hint": "スイッチの入口と出口の電圧を測ろう。"
+  }
+ ]
+}

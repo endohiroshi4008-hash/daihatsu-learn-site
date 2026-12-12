@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="358" viewBox="0 0 1010 358" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="26" font-size="17" font-weight="bold" fill="#1a1a1a">現行の軽乗用車の足回り（確認時点の主要諸元表）</text>
+<rect x="160" y="64" width="206" height="28" fill="#e8eef7"/>
+<text x="166" y="83" font-weight="bold" fill="#1a1a1a">タント</text>
+<rect x="370" y="64" width="206" height="28" fill="#e8eef7"/>
+<text x="376" y="83" font-weight="bold" fill="#1a1a1a">タフト</text>
+<rect x="580" y="64" width="206" height="28" fill="#e8eef7"/>
+<text x="586" y="83" font-weight="bold" fill="#1a1a1a">ムーヴ キャンバス</text>
+<rect x="790" y="64" width="206" height="28" fill="#e8eef7"/>
+<text x="796" y="83" font-weight="bold" fill="#1a1a1a">ミラ イース</text>
+<rect x="10" y="96" width="144" height="28" fill="#f4f4f4"/>
+<text x="16" y="114" font-weight="bold" fill="#1a1a1a">前サスペンション</text>
+<rect x="160" y="96" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="114" fill="#1a1a1a">マクファーソン・ストラット</text>
+<rect x="370" y="96" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="376" y="114" fill="#1a1a1a">マクファーソン・ストラット</text>
+<rect x="580" y="96" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="586" y="114" fill="#1a1a1a">マクファーソン・ストラット</text>
+<rect x="790" y="96" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="796" y="114" fill="#1a1a1a">マクファーソン・ストラット</text>
+<rect x="10" y="128" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="146" font-weight="bold" fill="#1a1a1a">後サスペンション</text>
+<rect x="160" y="128" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="146" fill="#1a1a1a">2WD: トーションビーム</text>
+<text x="166" y="164" fill="#1a1a1a">4WD: 3リンク</text>
+<rect x="370" y="128" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="376" y="146" fill="#1a1a1a">2WD: トーションビーム</text>
+<text x="376" y="164" fill="#1a1a1a">4WD: 3リンク</text>
+<rect x="580" y="128" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="586" y="146" fill="#1a1a1a">2WD: トーションビーム</text>
+<text x="586" y="164" fill="#1a1a1a">4WD: 3リンク</text>
+<rect x="790" y="128" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="796" y="146" fill="#1a1a1a">トーションビーム・3リンク</text>
+<text x="796" y="164" fill="#1a1a1a">（駆動との対応は表で確認）</text>
+<rect x="10" y="178" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="196" font-weight="bold" fill="#1a1a1a">ブレーキ（前／後）</text>
+<rect x="160" y="178" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="196" fill="#1a1a1a">ベンチレーテッドディスク</text>
+<text x="166" y="214" fill="#1a1a1a">／リーディング・トレーリング</text>
+<rect x="370" y="178" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="376" y="196" fill="#1a1a1a">ベンチレーテッドディスク</text>
+<text x="376" y="214" fill="#1a1a1a">／リーディング・トレーリング</text>
+<rect x="580" y="178" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="586" y="196" fill="#1a1a1a">ベンチレーテッドディスク</text>
+<text x="586" y="214" fill="#1a1a1a">／リーディング・トレーリング</text>
+<rect x="790" y="178" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="796" y="196" fill="#1a1a1a">ディスク／リーディング・</text>
+<text x="796" y="214" fill="#1a1a1a">トレーリング（前後対応未確認）</text>
+<rect x="10" y="228" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="246" font-weight="bold" fill="#1a1a1a">タイヤ</text>
+<rect x="160" y="228" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="246" fill="#1a1a1a">165/55R15 75V</text>
+<text x="166" y="264" fill="#1a1a1a">155/65R14 75S</text>
+<rect x="370" y="228" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="376" y="246" fill="#1a1a1a">165/65R15 81S</text>
+<rect x="580" y="228" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="586" y="246" fill="#1a1a1a">155/65R14 75S</text>
+<rect x="790" y="228" width="206" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="796" y="246" fill="#1a1a1a">155/65R14 75S</text>
+<rect x="10" y="278" width="144" height="28" fill="#f4f4f4"/>
+<text x="16" y="296" font-weight="bold" fill="#1a1a1a">最小回転半径</text>
+<rect x="160" y="278" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="296" fill="#1a1a1a">4.4m・4.7m</text>
+<rect x="370" y="278" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="376" y="296" fill="#1a1a1a">4.8m</text>
+<rect x="580" y="278" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="586" y="296" fill="#1a1a1a">4.4m</text>
+<rect x="790" y="278" width="206" height="28" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="796" y="296" fill="#1a1a1a">4.4m</text>
+<text x="10" y="334" font-size="11" fill="#555555">出典: 各車の公式サイト掲載の主要諸元表（2026-12-12確認）。サスペンションはすべてコイルスプリング。グレードとの対応は各表で確認。自作の比較表。</text>
+</svg>

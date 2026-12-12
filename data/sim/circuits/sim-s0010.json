@@ -1,0 +1,199 @@
+{
+ "schema": "dlearn-circuit/1.0",
+ "revision": 1,
+ "status": "draft",
+ "isEducational": true,
+ "notice": "教育用の仮想回路です。実車の回路・配線・規定値ではありません。教材「低電圧回路の読み方」（Work作成）の机上回路を、そのまま操作できるようにしたものです。",
+ "view": {
+  "w": 360,
+  "h": 290
+ },
+ "id": "SIM-S0010",
+ "title": "教材の机上回路（12V・負荷6Ω）",
+ "category": "series",
+ "level": 1,
+ "description": "教材「低電圧回路の読み方」の図と同じ回路。電源の正極からヒューズ、A、負荷6Ω、B、C、スイッチ、D を通って負極E（0V）に戻る。教材と同じく理想電源（内部抵抗0）、配線・ヒューズ・閉じた接点の抵抗は0として計算する。",
+ "goals": [
+  "各点とEとの電位差を測り、教材の早見表と同じ値になることを確かめる",
+  "B–C・D–E に抵抗が増えたとき、Bが6Vになる2つの状態をCの電位で見分ける",
+  "断線・ヒューズ断線・B–E短絡で、電位と電流がどう変わるかを確かめる"
+ ],
+ "powerNode": "P",
+ "nodes": [
+  {
+   "id": "P",
+   "x": 40,
+   "y": 50,
+   "label": "＋",
+   "lx": -14,
+   "ly": -6
+  },
+  {
+   "id": "A",
+   "x": 150,
+   "y": 50,
+   "label": "A"
+  },
+  {
+   "id": "B",
+   "x": 320,
+   "y": 50,
+   "label": "B",
+   "lx": -6,
+   "ly": 16
+  },
+  {
+   "id": "C",
+   "x": 320,
+   "y": 230,
+   "label": "C",
+   "lx": 8,
+   "ly": 4
+  },
+  {
+   "id": "D",
+   "x": 190,
+   "y": 230,
+   "label": "D"
+  },
+  {
+   "id": "E",
+   "x": 40,
+   "y": 230,
+   "label": "E",
+   "lx": 8,
+   "ly": -8
+  }
+ ],
+ "elements": [
+  {
+   "id": "BAT",
+   "type": "battery",
+   "a": "P",
+   "b": "E",
+   "label": "電源 12V（理想電源）",
+   "V": 12,
+   "r": 0
+  },
+  {
+   "id": "G0",
+   "type": "ground",
+   "a": "E",
+   "b": "GND",
+   "label": "基準点E（0V）",
+   "gx": 40,
+   "gy": 265
+  },
+  {
+   "id": "F1",
+   "type": "fuse",
+   "a": "P",
+   "b": "A",
+   "label": "ヒューズ",
+   "rating": 10
+  },
+  {
+   "id": "R1",
+   "type": "resistor",
+   "a": "A",
+   "b": "B",
+   "label": "負荷 6Ω",
+   "R": 6
+  },
+  {
+   "id": "W1",
+   "type": "wire",
+   "a": "B",
+   "b": "C",
+   "label": "導線 B–C"
+  },
+  {
+   "id": "SW1",
+   "type": "switch",
+   "a": "C",
+   "b": "D",
+   "label": "スイッチ",
+   "state": "on",
+   "controllable": true
+  },
+  {
+   "id": "W2",
+   "type": "wire",
+   "a": "D",
+   "b": "E",
+   "label": "導線 D–E"
+  }
+ ],
+ "problems": [
+  {
+   "id": "SIM-S0010-P01",
+   "title": "Bが6V、Cが0V",
+   "faults": [
+    {
+     "target": "W1",
+     "type": "highR",
+     "value": 6
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチONで負荷の働きが弱い。電流は正常時の半分程度。",
+   "hint": "Bの電位を測ったら、次はCの電位を測る。6Vが続くか、Cで0Vに落ちるか。"
+  },
+  {
+   "id": "SIM-S0010-P02",
+   "title": "BもCもDも6V",
+   "faults": [
+    {
+     "target": "W2",
+     "type": "highR",
+     "value": 6
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチONで負荷の働きが弱い。電流は正常時の半分程度。",
+   "hint": "B・C・Dを順に測る。電位が落ちる場所の前後に余分な抵抗がある。"
+  },
+  {
+   "id": "SIM-S0010-P03",
+   "title": "AからDまで12V",
+   "faults": [
+    {
+     "target": "W2",
+     "type": "open"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチONでも負荷が働かない。ヒューズは切れていない。",
+   "hint": "電流が流れないとき、断線箇所より電源側は12Vのまま。どこで0Vになるかを探す。"
+  },
+  {
+   "id": "SIM-S0010-P04",
+   "title": "すべて0V",
+   "faults": [
+    {
+     "target": "F1",
+     "type": "open"
+    }
+   ],
+   "setup": {
+    "switches": {
+     "SW1": "on"
+    }
+   },
+   "symptom": "スイッチONでも負荷が働かない。Aも0V。",
+   "hint": "Aが0Vなら、Aより電源側を疑う。"
+  }
+ ]
+}

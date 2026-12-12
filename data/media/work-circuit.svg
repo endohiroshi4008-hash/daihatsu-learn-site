@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="理想電源の正極からヒューズ、A、6オーム負荷、B、C、閉じたスイッチ、D、負極Eの順に一周する" viewBox="0 0 308 214">
+ <g fill="none" stroke="#183344" stroke-width="2.8" stroke-linejoin="round">
+ <path d="M28 98V43H67M113 43H158M215 43H279V167H209M135 167H28V118"/>
+ <path d="M67 36H113V50H67Z M67 43H113"/><rect x="158" y="32" width="57" height="22" rx="2" fill="#daf0e6"/>
+ <path d="M9 98H47 M17 118H39" stroke-width="4"/><path d="M209 167H135" stroke="#007364" stroke-width="4"/></g>
+ <g fill="#007364"><path d="M276 102h-6l9 14 9-14h-6z M97 164v-6l-14 9 14 9v-6z"/>
+ <circle cx="136" cy="43" r="4.6"/><circle cx="279" cy="43" r="4.6"/><circle cx="209" cy="167" r="4.6"/><circle cx="135" cy="167" r="4.6"/><circle cx="28" cy="167" r="4.6"/></g>
+ <g fill="#183344" font-size="15" font-weight="bold" text-anchor="middle"><text x="90" y="23">ヒューズ</text><text x="186" y="23">負荷</text><text x="186" y="49">6 Ω</text><text x="136" y="70">A</text><text x="279" y="28">B</text><text x="209" y="151">C</text><text x="135" y="151">D</text><text x="40" y="193">E（0 V）</text><text x="172" y="193">スイッチ ON</text><text x="13" y="89">＋</text><text x="13" y="136">−</text><text x="72" y="113">12 V</text><text x="208" y="110" fill="#007364">電流 2 A</text></g></svg>

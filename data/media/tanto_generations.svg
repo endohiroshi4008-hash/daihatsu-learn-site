@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="344" viewBox="0 0 930 344" font-family="sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10" y="26" font-size="17" font-weight="bold" fill="#1a1a1a">タントの世代比較（ドア・エンジン・変速機）</text>
+<rect x="160" y="64" width="186" height="28" fill="#e8eef7"/>
+<text x="166" y="83" font-weight="bold" fill="#1a1a1a">初代 L350S系 2003年</text>
+<rect x="350" y="64" width="186" height="28" fill="#e8eef7"/>
+<text x="356" y="83" font-weight="bold" fill="#1a1a1a">2代目 L375S系 2007年</text>
+<rect x="540" y="64" width="186" height="28" fill="#e8eef7"/>
+<text x="546" y="83" font-weight="bold" fill="#1a1a1a">3代目 LA600S系 2013年</text>
+<rect x="730" y="64" width="186" height="28" fill="#e8eef7"/>
+<text x="736" y="83" font-weight="bold" fill="#1a1a1a">4代目 LA650S系 2019年</text>
+<rect x="10" y="96" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="114" font-weight="bold" fill="#1a1a1a">後席ドア</text>
+<rect x="160" y="96" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="114" fill="#1a1a1a">前後とも約90度まで</text>
+<text x="166" y="132" fill="#1a1a1a">開くドア</text>
+<rect x="350" y="96" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="356" y="114" fill="#1a1a1a">助手席側: ピラーレス</text>
+<text x="356" y="132" fill="#1a1a1a">＋スライドドア</text>
+<rect x="540" y="96" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="546" y="114" fill="#1a1a1a">両側スライドドア</text>
+<text x="546" y="132" fill="#1a1a1a">助手席側はピラー内蔵</text>
+<rect x="730" y="96" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="736" y="114" fill="#1a1a1a">ミラクルオープンドア</text>
+<text x="736" y="132" fill="#1a1a1a">を継続</text>
+<rect x="10" y="146" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="164" font-weight="bold" fill="#1a1a1a">エンジン</text>
+<rect x="160" y="146" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="164" fill="#1a1a1a">EF-VE（NA）</text>
+<text x="166" y="182" fill="#1a1a1a">EF-DET（ターボ）</text>
+<rect x="350" y="146" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="356" y="164" fill="#1a1a1a">KF-VE（NA）</text>
+<text x="356" y="182" fill="#1a1a1a">KF-DET（ターボ）</text>
+<rect x="540" y="146" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="546" y="164" fill="#1a1a1a">NA・ターボ</text>
+<text x="546" y="182" fill="#1a1a1a">（型式名は資料に記載なし）</text>
+<rect x="730" y="146" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="736" y="164" fill="#1a1a1a">KF（NA・ターボ）</text>
+<text x="736" y="182" fill="#1a1a1a">マルチスパーク</text>
+<rect x="10" y="196" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="214" font-weight="bold" fill="#1a1a1a">変速機</text>
+<rect x="160" y="196" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="214" fill="#1a1a1a">4AT・3AT</text>
+<text x="166" y="232" fill="#1a1a1a">ターボはESAT（4AT）</text>
+<rect x="350" y="196" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="356" y="214" fill="#1a1a1a">4AT・CVT</text>
+<text x="356" y="232" fill="#1a1a1a">2010年に全車CVT</text>
+<rect x="540" y="196" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="546" y="214" fill="#1a1a1a">CVT</text>
+<rect x="730" y="196" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="736" y="214" fill="#1a1a1a">D-CVT</text>
+<rect x="10" y="246" width="144" height="46" fill="#f4f4f4"/>
+<text x="16" y="264" font-weight="bold" fill="#1a1a1a">主な新機構</text>
+<rect x="160" y="246" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="166" y="264" fill="#1a1a1a">TAF（衝突安全ボディ）</text>
+<rect x="350" y="246" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="356" y="264" fill="#1a1a1a">ミラクルオープンドア</text>
+<text x="356" y="282" fill="#1a1a1a">TOPAZ NEO</text>
+<rect x="540" y="246" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="546" y="264" fill="#1a1a1a">樹脂外板（前面）</text>
+<text x="546" y="282" fill="#1a1a1a">スマートアシスト</text>
+<rect x="730" y="246" width="186" height="46" fill="#ffffff" stroke="#c8c8c8"/>
+<text x="736" y="264" fill="#1a1a1a">DNGA・次世代スマアシ</text>
+<text x="736" y="282" fill="#1a1a1a">運転席ロングスライド</text>
+<text x="10" y="320" font-size="11" fill="#555555">出典: ダイハツ工業の発表資料（2003・2007・2010・2013・2019年）と確認時点の主要諸元表。自作の比較表（形は実車と無関係）。</text>
+</svg>

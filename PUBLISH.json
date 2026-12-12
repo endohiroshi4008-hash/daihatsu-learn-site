@@ -1,0 +1,13 @@
+{
+  "note": "GitHub Pages 用に tools/export-pages.mjs が作成。公開版のデータ（config/public-profile.json を適用）とサイト本体",
+  "dataVersion": "2026.12.12-8+site-sim-1",
+  "shellVersion": "dde5b4f98d28",
+  "builtAt": "2026-12-12T07:53:36.697Z",
+  "files": 936,
+  "bytes": 9307870,
+  "publicProfile": {
+    "removedRecords": 8,
+    "removedBlocks": 1,
+    "removedWorkGaps": 1
+  }
+}
